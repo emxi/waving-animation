@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            .water_wave::after,
+            .water_wave::before {
+                content: '';
+                position: absolute;
+                width: 400px;
+                height: 400px;
+                top: -55%;
+                left: 80%;
+                background: #fff;
+            }
+
+            .water_wave::before {
+                border-radius: 35%;
+                background: rgba(255, 255, 255, 0.5);
+                animation: wave 5s linear infinite;
+            }
+
+            .water_wave::after {
+                border-radius: 45%;
+                animation: wave 5s linear infinite;
+            }
+
+            @keyframes wave {
+                0% {
+                    transform: rotate(0deg);
+                    right: -30%;
+                }
+                50% {
+                    right: -50%;
+                }
+                100% {
+                    transform: rotate(360deg);
+                    right: -30%;
+                }
+            }
+        </style>
+    </head>
+    <body class="bg-[#100b3b] text-white overflow-hidden">
+        <div class="w-full min-h-screen flex justify-center items-center">
+            <div
+                class="water_wave w-[500px] h-[200px] bg-[#c5edff] rounded-[20px] relative overflow-hidden"
+            >
+                <div class="absolute top-0 left-[calc(80%+200px)] right-0 bottom-0 bg-white"></div>
+            </div>
+        </div>
+    </body>
+</html>
